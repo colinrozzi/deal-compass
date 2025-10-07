@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model CapitalProvider {
+  id               Int      @id @default(autoincrement())
+  name             String
+  website          String?
+  location         String?
+  description      String?
+  checkSizeMin     Int?
+  checkSizeMax     Int?
+  ebitdaMin        Int?
+  ebitdaMax        Int?
+  revenueMin       Int?
+  revenueMax       Int?
+  financingTypes   String   // JSON stringified array of financing types
+  institutionTypes String   // JSON stringified array of institution types
+  sectors          String   // JSON stringified array of sectors
+  scenarios        String   // JSON stringified array of scenarios
+  instruments      String   // JSON stringified array of financial instruments
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
